@@ -15,10 +15,10 @@
    npm install
    npm start
    ```
-4. افتح `http://localhost:3050`.
+4. افتح `http://localhost:3090` (أو المنفذ المحدد في `PORT`).
 
 ## متغيرات البيئة
-- `PORT`: المنفذ (الافتراضي 3050).
+- `PORT`: المنفذ (الافتراضي 3090).
 - `BASE_URL`: عنوان الموقع العام.
 - `DISCORD_CLIENT_ID` و`DISCORD_CLIENT_SECRET`.
 - `DISCORD_CALLBACK_URL`: يجب أن ينتهي بـ `/auth/discord/callback`.

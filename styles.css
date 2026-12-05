@@ -744,7 +744,7 @@ main {
 
 .designer-card {
   display: grid;
-  grid-template-columns: minmax(220px, 320px) 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.8rem;
   align-items: center;
   padding: 1.5rem;
@@ -1570,7 +1570,7 @@ body::before{
 .copyright-bar { width:100%; padding-top:1rem !important; margin-top:.3rem; border-top:1px solid rgba(255,255,255,.08); color:#aeb4c2; font-size:.84rem; }
 .discord-btn { background:linear-gradient(135deg,#5865F2,#4752c4) !important; border-color:#7289ff !important; color:#fff !important; }
 .discord-btn .social-icon { filter:brightness(0) invert(1); }
-.tiktok-btn { background:linear-gradient(120deg,#101010 0%,#101010 52%,#25F4EE 53%,#FE2C55 100%) !important; border-color:#25F4EE !important; color:#fff !important; }
+.tiktok-btn { background:#000 !important; border-color:#333 !important; color:#fff !important; }
 .tiktok-btn .social-icon { filter:brightness(0) invert(1); }
 .social-buttons { flex-wrap:wrap; overflow:visible; }
 .social-meta-box .social-meta { flex-wrap:wrap; justify-content:center; }

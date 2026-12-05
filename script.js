@@ -3,6 +3,16 @@
    البيانات الافتراضية لمؤسسي الملوك فقط
    ========================================================= */
 
+// Live Server serves static files and cannot handle OAuth/API routes.
+// Send those requests to the local Express server instead.
+const isLiveServer =
+  ['localhost', '127.0.0.1'].includes(window.location.hostname) &&
+  /^55\d{2}$/.test(window.location.port);
+const authServerBase = isLiveServer
+  ? 'http://localhost:3090'
+  : '';
+const authServerUrl = path => `${authServerBase}${path}`;
+
 const defaultFounders = [
   {
     name: '# BiN ShaBiB .',
@@ -824,19 +834,30 @@ async function setupDiscordLogin() {
       () => {
         if (state.currentUser) {
           window.location.href =
-            '/auth/logout';
+            authServerUrl('/auth/logout');
           return;
         }
 
         window.location.href =
-          '/auth/discord';
+          authServerUrl('/auth/discord');
       }
     );
   }
 
+  // A Live Server page has no same-origin session API. The OAuth flow
+  // continues on Express after the button sends the user there.
+  if (isLiveServer) {
+    state.currentUser = null;
+    state.adminMode = false;
+    updateDiscordButton();
+    updateSuperAdminLink();
+    updateAdminVisibility();
+    return;
+  }
+
   try {
     const response = await fetch(
-      '/api/user',
+      authServerUrl('/api/user'),
       {
         credentials: 'same-origin',
         cache: 'no-store'
